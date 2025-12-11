@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Badge Generator</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>    
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <section id="content">
+        <!-- Badge Description and Generator Form -->
+        <h1>Generate Your Custom Badge</h1>
+        <div class="description">
+            <p class="information">Use the form below to authorize the follower badge generation. We don't store any data, and your information is kept secure.</p>
+            <form id="badgeForm" method="POST">
+                <label for="type">Badge Type:</label>
+                <select id="type" name="type" required>
+                    <option value="dev">Dev Badge</option>
+                    <option value="github">Github Badge</option>
+                    <option value="custom">Custom</option>
+                </select><br><br>
+                <label for="username">Username:</label>
+                <input type="text" id="username" name="username" required><br><br>
+                <div id="apiKeyContainer">
+                    <label for="apiKey">API Key:</label>
+                    <input type="text" id="apiKey" name="apiKey"><br><br>                
+                </div>
+
+                <div class="checkbox-wrapper-5">
+                    <div class="check">
+                        <input id="check-5" type="checkbox">
+                        <label for="check-5"></label>
+                    </div>
+                    <div class="label-text">Enable Custom Style</div>
+                </div> 
+                <div id="styleOptions" style="display:none;">
+                    <label for="bgColor">Background Color:</label>
+                    <input type="color" id="bgColor" name="bgColor" value="#ffffff"><br><br>
+                    <label for="textColor">Text Color:</label>
+                    <input type="color" id="textColor" name="textColor" value="#000000"><br><br>
+                </div>
+                <button type="submit">Generate Badge</button>
+            </form>
+        </div>
+        
+    </section>
+    <section id="badge-display">
+        <div class="generatedBadge"></div>
+    </section>
+</body>
+<script src="js/app.js" type="text/javascript"></script>
+</html>

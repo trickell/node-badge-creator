@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script type="text/javascript">
+        async function getFollowersCount() {
+        const apiUrl = 'https://dev.to/api/followers/users'; // Example API endpoint for articles
+
+        try {
+            const response = await fetch(apiUrl, {
+                method: 'GET', // Or 'POST', 'PUT', 'DELETE' depending on the API call
+                headers: {
+                    'Content-Type': 'application/json',
+                    'api-key': 'wWBap3xmZdJqTB7YbE6rgPis' // Include your API key if required for authenticated requests
+                },
+            });
+
+            if (!response.ok) {
+                throw new Error('HTTP error! Status:' + response.status);
+            }
+
+            const data = await response.json();
+            console.log(data); // Process the retrieved data
+
+        } catch (error) {
+            console.error('Error fetching DEV articles:', error);
+        }
+    }
+
+        // Call the function to get followers count
+        getFollowersCount();
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

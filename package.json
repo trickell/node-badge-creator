@@ -1,0 +1,19 @@
+{
+  "name": "digitalCardsAPI",
+  "version": "1.0.0",
+  "description": "This will be a template api that will allow you to create different kinds of digital cards",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "nodemon app.js"
+  },
+  "author": "jmadrigals",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "nodemon": "^3.1.10",
+    "octokit": "^4.1.4"
+  }
+}

@@ -1,0 +1,22 @@
+    <div id="card-container" style="border: 1px solid #ccc; padding: 10px 20px; width: 450px; display: flex; flex-direction: row; align-items: center; border-radius: 10px; <%= card.style.container %>">
+        <div id="card-logo" style="text-align: center; margin: 5px; display: flex;">
+            <% console.log(card.name); %>
+            <img style="width: 90px; box-shadow: 3px 3px 4px rgba(0, 0, 0, 0.8);" src="<%= card.logo %>" alt="<%= card.name %>" />
+            <img style="margin: 0 0 0 10px; border-radius: 10px; width: 90px; box-shadow: 3px 3px 4px rgba(0, 0, 0, 0.8);" src="<%= card.avatar %>" alt="<%= card.name %>" />
+        </div>
+        <div id="card-details" style="text-align: center; margin:0; margin-left: 15px; min-width:0; width: 100%; display: flex; flex-direction: row; justify-content: center; align-items: center;">
+            <% if(card.followers != 0){ %>
+            <div style="margin-right: 10px; padding: 5px 10px; background: rgba(0, 0, 0, 0.3); border-radius: 10px; box-shadow: 3px 3px 4px rgba(0, 0, 0, 0.8);">
+                <h1 id="card-title" style="<%= card.style.h1 %>">Followers</h1>
+                <p style="font-family: 'Gemunu Libre', sans-serif; font-size:2.2rem; margin:0;"><%= card.followers %></p>
+            </div>
+            <% } %>
+            <% if(card.posts != 0){ %>
+            <div style="margin-right: 3px; padding: 5px 10px; background: rgba(0, 0, 0, 0.3); text-shadow: 1px 1px 1px rgba(102, 146, 171, 0.8); border-radius: 10px; box-shadow: 3px 3px 4px rgba(0, 0, 0, 0.8);">
+                <h1 id="card-title" style="<%= card.style.h1 %>"><%= (card.type != "github")? "Posts":"Repos" %></h1>
+                <p style="font-family: 'Gemunu Libre', sans-serif; font-size:2.2rem; margin:0;"><%= card.posts %></p>
+            </div>
+            <% } %>
+        </div>
+    </div>
+
